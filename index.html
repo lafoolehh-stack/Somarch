@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Somalipin Archivist | Digital Registry</title>
+    <title>THE NARRATIVE DOSSIER | Digital Registry</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>
@@ -32,142 +32,89 @@
         background-color: #F9F7F2;
         background-image: 
           radial-gradient(#418FDE 0.5px, transparent 0.5px);
-        background-size: 20px 20px;
+        background-size: 30px 30px;
         opacity: 0.9;
-      }
-
-      @media (min-width: 640px) {
-        .archival-bg { background-size: 30px 30px; }
       }
 
       .markdown-content h2 {
         font-family: 'Playfair Display', serif;
-        font-size: 1.5rem;
+        font-size: 2.5rem;
         font-weight: 900;
         text-transform: uppercase;
         letter-spacing: -0.01em;
-        margin: 2.5rem 0 1.25rem;
-        border-bottom: 3px solid #1e293b;
+        margin: 4rem 0 2rem;
+        border-bottom: 5px solid #1e293b;
         display: inline-block;
         line-height: 1.1;
       }
 
-      @media (min-width: 640px) {
-        .markdown-content h2 {
-          font-size: 2.5rem;
-          margin: 4rem 0 2rem;
-          border-bottom: 5px solid #1e293b;
-        }
-      }
-
       .markdown-content h3 {
         font-family: 'Playfair Display', serif;
-        font-size: 1.1rem;
+        font-size: 1.5rem;
         font-weight: 900;
         text-transform: uppercase;
-        margin: 1.5rem 0 0.75rem;
+        margin: 2rem 0 1rem;
         color: #1e293b;
-      }
-
-      @media (min-width: 640px) {
-        .markdown-content h3 {
-          font-size: 1.5rem;
-          margin: 2rem 0 1rem;
-        }
       }
 
       .markdown-content p {
         font-family: 'Merriweather', serif;
-        font-size: 1rem;
-        line-height: 1.7;
-        margin-bottom: 1.5rem;
+        font-size: 1.25rem;
+        line-height: 2;
+        margin-bottom: 2rem;
         color: #1e293b;
-      }
-
-      @media (min-width: 640px) {
-        .markdown-content p {
-          font-size: 1.2rem;
-          line-height: 1.9;
-          margin-bottom: 2rem;
-        }
       }
 
       .markdown-content table {
         width: 100%;
-        margin: 1.5rem 0;
-        border: 2px solid #1e293b;
+        margin: 3rem 0;
+        border: 4px solid #1e293b;
         background: #fff;
-        display: block;
-        overflow-x: auto;
-      }
-
-      @media (min-width: 640px) {
-        .markdown-content table {
-          margin: 3rem 0;
-          border: 3px solid #1e293b;
-          display: table;
-        }
+        border-collapse: collapse;
       }
 
       .markdown-content th {
         background: #1e293b;
         color: white;
         text-transform: uppercase;
-        font-size: 0.65rem;
+        font-size: 0.8rem;
         font-weight: 900;
-        letter-spacing: 0.15em;
-        padding: 0.75rem;
-      }
-
-      @media (min-width: 640px) {
-        .markdown-content th {
-          font-size: 0.8rem;
-          letter-spacing: 0.3em;
-          padding: 1.25rem;
-        }
+        letter-spacing: 0.3em;
+        padding: 1.5rem;
+        text-align: left;
       }
 
       .markdown-content td {
-        padding: 0.75rem;
+        padding: 1.5rem;
         border: 1px solid #e2e8f0;
-        font-size: 0.85rem;
+        font-size: 1.1rem;
         font-weight: 500;
       }
 
-      @media (min-width: 640px) {
-        .markdown-content td {
-          padding: 1.25rem;
-          font-size: 1rem;
-        }
-      }
-
       .markdown-content blockquote {
-        border-left: 5px solid #418FDE;
-        padding: 1.25rem;
-        background: #f1f5f9;
+        border-left: 10px solid #418FDE;
+        padding: 2.5rem;
+        background: #f8fafc;
         font-style: italic;
         font-family: 'Playfair Display', serif;
-        font-size: 1.1rem;
-        margin: 1.5rem 0;
-      }
-
-      @media (min-width: 640px) {
-        .markdown-content blockquote {
-          border-left: 8px solid #418FDE;
-          padding: 2rem;
-          font-size: 1.4rem;
-          margin: 2rem 0;
-        }
+        font-size: 1.6rem;
+        margin: 3rem 0;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
       }
 
       .scrollbar-hide::-webkit-scrollbar { display: none; }
       .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
       @keyframes fade-in-up {
-        from { opacity: 0; transform: translateY(20px); }
+        from { opacity: 0; transform: translateY(30px); }
         to { opacity: 1; transform: translateY(0); }
       }
-      .animate-fade-in-up { animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1); }
+      .animate-fade-in-up { animation: fade-in-up 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+      /* Dossier paper effect */
+      #the-narrative-dossier {
+        background-image: url('https://www.transparenttextures.com/patterns/felt.png');
+      }
     </style>
   <script type="importmap">
 {

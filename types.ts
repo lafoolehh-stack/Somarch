@@ -4,6 +4,7 @@ export interface ArchiveResponse {
     title: string;
     url: string;
   }>;
+  quotes: string[];
 }
 
 export interface LoadingState {
