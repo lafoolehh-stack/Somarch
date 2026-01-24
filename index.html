@@ -2,10 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Somalipin Archivist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Somalipin Archivist | Digital Registry</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>
       tailwind.config = {
         theme: {
@@ -13,126 +13,161 @@
             colors: {
               somali: {
                 blue: '#418FDE',
-                white: '#FFFFFF',
+                parchment: '#F9F7F2',
                 slate: '#1e293b',
-                gold: '#d4af37',
-                parchment: '#fcfbf7',
               }
             },
             fontFamily: {
-              serif: ['Merriweather', 'serif'],
+              serif: ['"Playfair Display"', 'Merriweather', 'serif'],
               sans: ['Inter', 'sans-serif'],
+              mono: ['"IBM Plex Mono"', 'monospace'],
             }
           }
         }
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-      /* Custom scrollbar for a polished look */
-      ::-webkit-scrollbar {
-        width: 8px;
+      .archival-bg {
+        background-color: #F9F7F2;
+        background-image: 
+          radial-gradient(#418FDE 0.5px, transparent 0.5px);
+        background-size: 20px 20px;
+        opacity: 0.9;
       }
-      ::-webkit-scrollbar-track {
-        background: #f1f1f1; 
+
+      @media (min-width: 640px) {
+        .archival-bg { background-size: 30px 30px; }
       }
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8; 
-      }
-      
-      /* Markdown Content Styling */
+
       .markdown-content h2 {
-        font-family: 'Merriweather', serif;
+        font-family: 'Playfair Display', serif;
         font-size: 1.5rem;
-        font-weight: 400;
-        color: #000;
-        margin-top: 2rem;
-        margin-bottom: 0.75rem;
-        border-bottom: 1px solid #a2a9b1; /* Wikipedia style border */
-        padding-bottom: 0.25rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        margin: 2.5rem 0 1.25rem;
+        border-bottom: 3px solid #1e293b;
+        display: inline-block;
+        line-height: 1.1;
+      }
+
+      @media (min-width: 640px) {
+        .markdown-content h2 {
+          font-size: 2.5rem;
+          margin: 4rem 0 2rem;
+          border-bottom: 5px solid #1e293b;
+        }
       }
 
       .markdown-content h3 {
-        font-family: 'Merriweather', serif;
-        font-size: 1.2rem;
-        font-weight: 700;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        margin: 1.5rem 0 0.75rem;
         color: #1e293b;
-        margin-top: 1.5rem;
-        margin-bottom: 0.5rem;
       }
-      
+
+      @media (min-width: 640px) {
+        .markdown-content h3 {
+          font-size: 1.5rem;
+          margin: 2rem 0 1rem;
+        }
+      }
+
       .markdown-content p {
-        margin-bottom: 1rem;
-        line-height: 1.6;
-        color: #202122; /* Wikipedia dark gray */
+        font-family: 'Merriweather', serif;
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        color: #1e293b;
       }
 
-      .markdown-content ul {
-        list-style-type: disc;
-        padding-left: 1.5rem;
-        margin-bottom: 1rem;
+      @media (min-width: 640px) {
+        .markdown-content p {
+          font-size: 1.2rem;
+          line-height: 1.9;
+          margin-bottom: 2rem;
+        }
       }
 
-      .markdown-content li {
-        margin-bottom: 0.5rem;
-        color: #202122;
-      }
-
-      .markdown-content strong {
-        font-weight: 700;
-        color: #000;
-      }
-
-      /* Table Styles (Infobox & Metadata) */
       .markdown-content table {
         width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 1.5rem;
-        font-size: 0.95rem;
-        border: 1px solid #a2a9b1;
-        background-color: #f8f9fa;
+        margin: 1.5rem 0;
+        border: 2px solid #1e293b;
+        background: #fff;
+        display: block;
+        overflow-x: auto;
+      }
+
+      @media (min-width: 640px) {
+        .markdown-content table {
+          margin: 3rem 0;
+          border: 3px solid #1e293b;
+          display: table;
+        }
       }
 
       .markdown-content th {
-        background-color: #eaecf0;
-        color: #202122;
-        font-weight: bold;
-        text-align: left;
-        padding: 0.5rem 0.75rem;
-        border-bottom: 1px solid #a2a9b1;
+        background: #1e293b;
+        color: white;
+        text-transform: uppercase;
+        font-size: 0.65rem;
+        font-weight: 900;
+        letter-spacing: 0.15em;
+        padding: 0.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .markdown-content th {
+          font-size: 0.8rem;
+          letter-spacing: 0.3em;
+          padding: 1.25rem;
+        }
       }
 
       .markdown-content td {
-        padding: 0.5rem 0.75rem;
-        border-bottom: 1px solid #a2a9b1;
-        color: #202122;
+        padding: 0.75rem;
+        border: 1px solid #e2e8f0;
+        font-size: 0.85rem;
+        font-weight: 500;
       }
 
-      .markdown-content tr:last-child td {
-        border-bottom: none;
+      @media (min-width: 640px) {
+        .markdown-content td {
+          padding: 1.25rem;
+          font-size: 1rem;
+        }
       }
 
-      /* Blockquote (Influence Scorecard) */
       .markdown-content blockquote {
-        background-color: #f8f9fa;
-        border-left: 5px solid #eaecf0; /* More subtle gray border */
-        padding: 1rem 1.5rem;
+        border-left: 5px solid #418FDE;
+        padding: 1.25rem;
+        background: #f1f5f9;
+        font-style: italic;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
         margin: 1.5rem 0;
-        color: #202122;
       }
-      
-      .markdown-content blockquote p {
-        margin-bottom: 0.5rem;
+
+      @media (min-width: 640px) {
+        .markdown-content blockquote {
+          border-left: 8px solid #418FDE;
+          padding: 2rem;
+          font-size: 1.4rem;
+          margin: 2rem 0;
+        }
       }
-      .markdown-content blockquote p:last-child {
-        margin-bottom: 0;
+
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
       }
+      .animate-fade-in-up { animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1); }
     </style>
   <script type="importmap">
 {
@@ -147,7 +182,7 @@
 }
 </script>
 </head>
-  <body class="bg-somali-parchment text-slate-800 antialiased font-sans">
+  <body class="bg-somali-parchment text-slate-800 antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

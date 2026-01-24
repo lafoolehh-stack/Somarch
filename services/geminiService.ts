@@ -186,10 +186,6 @@ const processResponse = (response: any): ArchiveResponse => {
 };
 
 export const generateProfile = async (query: string, language: Language = 'Somali', imageBase64?: string | null): Promise<ArchiveResponse> => {
-  if (!process.env.API_KEY) {
-    throw new Error("API Key not found. Please check your environment configuration.");
-  }
-
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
   try {
@@ -215,21 +211,54 @@ export const generateProfile = async (query: string, language: Language = 'Somal
       config: {
         systemInstruction: getSystemInstruction(language),
         tools: [{ googleSearch: {} }],
-        temperature: 0.0 // Absolute Zero for determinism
+        temperature: 0.0 
       },
     });
     return processResponse(response);
   } catch (error) {
     console.error("Error generating profile:", error);
-    throw new Error("Failed to generate profile. Please try again.");
+    throw new Error("Failed to generate profile.");
+  }
+};
+
+export const generateBrandVisual = async (query: string, bioExcerpt: string): Promise<string> => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  
+  const prompt = `
+    A prestigious, high-quality archival-style visual for: ${query}.
+    Context: ${bioExcerpt.substring(0, 300)}...
+    
+    Style: Official Somali National Archive digital painting. Professional, dignified, with subtle Somali geometric patterns (Alindi) in the background. 
+    If a person: A professional, warm-toned oil painting portrait.
+    If a business/entity: A premium 3D silver and gold commemorative coin or official crest.
+    
+    No text in the image. High-end museum lighting. Cinematic and historical.
+  `;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash-image',
+      contents: [{ parts: [{ text: prompt }] }],
+      config: {
+        imageConfig: {
+          aspectRatio: "1:1"
+        }
+      }
+    });
+
+    for (const part of response.candidates[0].content.parts) {
+      if (part.inlineData) {
+        return `data:image/png;base64,${part.inlineData.data}`;
+      }
+    }
+    throw new Error("No image generated.");
+  } catch (error) {
+    console.error("Error generating visual:", error);
+    throw error;
   }
 };
 
 export const verifyProfileFacts = async (query: string, currentMarkdown: string, language: Language = 'Somali'): Promise<ArchiveResponse> => {
-  if (!process.env.API_KEY) {
-    throw new Error("API Key not found.");
-  }
-
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
   try {
@@ -242,7 +271,7 @@ export const verifyProfileFacts = async (query: string, currentMarkdown: string,
         CURRENT PROFILE MARKDOWN:
         ${currentMarkdown}
         
-        TASK: Audit this profile. Remove ANY career claim or date that is not explicitly backed by the new search results. Better to have an empty section than a lie.
+        TASK: Audit this profile. Remove ANY career claim or date that is not explicitly backed by the new search results.
       `,
       config: {
         systemInstruction: getVerificationInstruction(language),
@@ -253,6 +282,31 @@ export const verifyProfileFacts = async (query: string, currentMarkdown: string,
     return processResponse(response);
   } catch (error) {
     console.error("Error verifying profile:", error);
-    throw new Error("Failed to verify facts. Please try again.");
+    throw new Error("Failed to verify facts.");
+  }
+};
+
+export const performGeneralSearch = async (query: string, language: Language = 'Somali'): Promise<ArchiveResponse> => {
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
+  try {
+    const systemInstruction = `
+      You are a helpful assistant. Provide concise and accurate information based on the user's query.
+      The output MUST be in ${language}.
+    `;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview", 
+      contents: `Search query: ${query}`,
+      config: {
+        systemInstruction: systemInstruction,
+        tools: [{ googleSearch: {} }],
+        temperature: 0.3
+      },
+    });
+    return processResponse(response);
+  } catch (error) {
+    console.error("Error performing search:", error);
+    throw new Error("Search failed.");
   }
 };
